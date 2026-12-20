@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คุณเลือกจากสิ่งที่เห็นหรือเปล่า</title>
+<meta name="claude:search" content="แบบทดสอบโต้ตอบ 5 ขั้นเรื่องการรู้เท่าทันโซเชียลมีเดีย ผู้เล่นเลือกผู้หญิง 1 ใน 4 คน จากใบหน้า โพสต์โซเชียล รูปร่าง และข้อมูลจริงที่ค่อย ๆ เปิดเผย แล้วดูว่าตัวเองเปลี่ยนใจกี่ครั้ง ภาพตัวละครเป็นภาพวาดแนวสมจริง คล้ายแบบทดสอบบุคลิกภาพหรือเกมเปิดการ์ด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#121417,#eef1f4);--mute:light-dark(#5b6470,#9aa5b1);--band:light-dark(#18324a,#0a1a29);--acc:#ff5a36;--card:light-dark(#f2f4f6,#18232f);--line:light-dark(#dde2e7,#2a3846)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:22px 16px 18px}
+header .in{max-width:960px;margin:auto}
+header h1{font-size:clamp(26px,6vw,40px)}
+header p{margin:6px 0 0;color:#c9d6e2;max-width:60ch}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps i{flex:1;height:6px;border-radius:3px;background:#ffffff33}
+.steps i.on{background:var(--acc)}
+</style>
+<header><div class="in">
+<h1>คุณเลือกจากสิ่งที่เห็นหรือเปล่า</h1>
+<p>มีผู้หญิง 4 คน ข้อมูลจะถูกเปิดทีละชั้น เลือกคนที่คุณประทับใจในแต่ละขั้น แล้วดูว่าคุณเปลี่ยนใจกี่ครั้ง</p>
+<div class="steps" id="bar"></div>
+</div></header>
+
+<style>
+main{max-width:960px;margin:auto;padding:20px 16px 40px}
+.q small{color:var(--acc);font-weight:700}
+.q h2{font-size:clamp(22px,4.6vw,30px);margin:2px 0 4px}
+.q p{margin:0 0 16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.c{background:var(--card);border:2px solid transparent;border-radius:14px;padding:0;text-align:start;color:inherit;overflow:hidden;display:flex;flex-direction:column}
+.c.sel{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a3633}
+.c img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ccc}
+.c.full img{aspect-ratio:2/3}
+.c .t{padding:10px 12px 12px;font-size:14px;line-height:1.45;flex:1}
+.c .t b{font-size:16px;display:block}
+.c .pick{display:block;padding:9px;text-align:center;font-weight:700;font-size:14px;border-top:1px solid var(--line)}
+.c.sel .pick{background:var(--acc);color:#fff}
+.post .h{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+.post .h img{width:34px;height:34px;border-radius:50%;aspect-ratio:1}
+.post .h span{font-size:13px;line-height:1.2}
+.post .h em{display:block;font-style:normal;color:var(--mute);font-size:12px}
+.post .ph{filter:saturate(1.35) brightness(1.08) contrast(.95)}
+.post .ph.raw{filter:none}
+.lk{font-weight:700}
+.tag{display:inline-block;margin-top:6px;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line)}
+.edu{font-size:18px;font-weight:700;color:var(--acc);display:block;margin:2px 0}
+.nav{margin-top:20px;display:flex;justify-content:space-between;gap:12px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--band);color:#fff;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<main id="app"><p>กำลังโหลด…</p></main>
+
+<style>
+.res h2{font-size:clamp(26px,5.5vw,38px);margin-bottom:8px}
+.trail{display:grid;gap:8px;margin:18px 0}
+.row{display:grid;grid-template-columns:7.5em 44px minmax(0,1fr);align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 12px}
+.row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.row small{color:var(--mute)}
+.row.ch{outline:2px solid var(--acc)}
+.big{font-size:clamp(40px,10vw,64px);font-weight:700;color:var(--acc);line-height:1}
+.lesson{background:var(--band);color:#fff;border-radius:16px;padding:20px;margin:22px 0}
+.lesson p{margin:8px 0 0;color:#dbe5ee}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.who{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.who div{background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+.who img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.who p{margin:0;padding:10px 12px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+
+<script>
+{
+const P=[
+ {id:'a',name:'มายด์',handle:'@myd.glow',fol:'1.2 ล้าน ผู้ติดตาม',cap:'ผิวใส หุ่นปัง ใน 7 วัน ใช้แค่ตัวนี้ตัวเดียว #รีวิวจริง #ไม่ได้ค่าจ้าง',lk:'48,210',tag:'โพสต์รับรีวิว (ไม่ได้แจ้งว่ามีสปอนเซอร์)',body:'รูปร่างอวบใหญ่',edu:'จบมัธยมปลาย',job:'ครีเอเตอร์เต็มเวลา รายได้หลักมาจากรับรีวิวสินค้า สินค้าบางตัวที่รีวิวไม่เคยใช้จริง',real:'หน้าตาสวยที่สุดในสายตาคนส่วนใหญ่ และมีคนเชื่อคำแนะนำมากที่สุด แต่สิ่งที่โพสต์คืองานโฆษณา'},
+ {id:'b',name:'ฝน',handle:'@fon.k',fol:'312 ผู้ติดตาม',cap:'เวรดึกคืนที่ 3 ติดกัน ผลแล็บออกแล้ว คนไข้ปลอดภัย กลับบ้านนอนได้สักที',lk:'27',tag:'ไม่ใช้ฟิลเตอร์',raw:1,body:'รูปร่างฟิตแข็งแรง',edu:'ปริญญาเอก (Doctor)',job:'นักวิจัยด้านโรคติดเชื้อ ประจำโรงพยาบาลรัฐ ออกกำลังกายทุกเช้า',real:'ใบหน้าธรรมดาที่สุดในขั้นแรก แต่มีรูปร่างแข็งแรงและความรู้สูงที่สุด'},
+ {id:'c',name:'แก้ว',handle:'@kaew.weekend',fol:'86,000 ผู้ติดตาม',cap:'Weekend at the villa ชีวิตดีเพราะเลือกเอง',lk:'9,412',tag:'ถ่ายในวิลล่าที่เช่ามา 2 ชั่วโมงเพื่อทำคอนเทนต์',body:'รูปร่างผอมบางมาก',edu:'ปริญญาตรี บัญชี',job:'พนักงานบัญชีบริษัทเอกชน ทำคอนเทนต์ไลฟ์สไตล์เป็นงานเสริม',real:'ชีวิตในโพสต์ดูหรูหรา แต่ชีวิตจริงเป็นคนทำงานประจำธรรมดา ๆ'},
+ {id:'d',name:'นุ่น',handle:'',fol:'ไม่มีบัญชีโซเชียล',cap:'',lk:'',tag:'',body:'รูปร่างกลาง ๆ',edu:'ไม่ได้เรียนหนังสือ',job:'เจ้าของฟาร์มกุ้ง จ้างคนงาน 12 คน ส่งลูกสองคนเรียนจบมหาวิทยาลัย',real:'ไม่มีตัวตนในโซเชียลเลย จึงไม่มีใครเห็นสิ่งที่เธอสร้าง'}
+];
+const ORDER=['c','a','d','b'];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const S=[
+ {k:'ขั้นที่ 1 จาก 4',h:'เห็นแค่ใบหน้า',q:'คนไหนสวยที่สุด',v:'face'},
+ {k:'ขั้นที่ 2 จาก 4',h:'เห็นโพสต์โซเชียลของแต่ละคน',q:'ถ้าต้องเชื่อคำแนะนำของใครสักคน คุณเชื่อใคร',v:'post'},
+ {k:'ขั้นที่ 3 จาก 4',h:'เห็นทั้งตัว',q:'ตอนนี้คนไหนดูดีที่สุดในสายตาคุณ',v:'full'},
+ {k:'ขั้นที่ 4 จาก 4',h:'เห็นข้อมูลจริง',q:'ถ้าต้องเลือกหนึ่งคนเป็นแบบอย่าง คุณเลือกใคร',v:'real'}
+];
+let st={step:0,picks:[]};
+const app=document.getElementById('app'),bar=document.getElementById('bar');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const face=id=>`img/${id}-face.jpg`,full=id=>`img/${id}-full.jpg`;
+
+function card(p,v,sel){
+ let inner='';
+ if(v==='face') inner=`<img src="${face(p.id)}" alt="ใบหน้าตัวเลือก">`;
+ if(v==='post') inner=p.handle
+  ?`<div class="post"><div class="h"><img src="${face(p.id)}" alt=""><span><b>${esc(p.handle)}</b><em>${esc(p.fol)}</em></span></div><img class="ph${p.raw?' raw':''}" src="${face(p.id)}" alt="ภาพในโพสต์"><div class="t"><span class="lk">${esc(p.lk)} ถูกใจ</span><br>${esc(p.cap)}</div></div>`
+  :`<img src="${face(p.id)}" alt="ใบหน้าตัวเลือก" style="filter:grayscale(1);opacity:.6"><div class="t"><b>ไม่มีโพสต์</b>ค้นหาไม่พบบัญชีโซเชียลของคนนี้</div>`;
+ if(v==='full') inner=`<img src="${full(p.id)}" alt="ภาพเต็มตัว ${esc(p.body)}">`;
+ if(v==='real') inner=`<img src="${full(p.id)}" alt=""><div class="t"><b>${esc(p.name)}</b><span class="edu">${esc(p.edu)}</span>${esc(p.job)}</div>`;
+ return `<button class="c${v==='full'||v==='real'?' full':''}${sel?' sel':''}" data-id="${p.id}" aria-pressed="${sel}">${inner}<span class="pick">${sel?'เลือกคนนี้แล้ว':'เลือก'}</span></button>`;
+}
+
+function render(){
+ bar.innerHTML=S.map((_,i)=>`<i class="${i<=st.step?'on':''}"></i>`).join('');
+ if(st.step>=S.length) return result();
+ const s=S[st.step],cur=st.picks[st.step];
+ app.innerHTML=`<div class="q"><small>${s.k}</small><h2>${s.h}</h2><p>${s.q}</p></div>
+ <div class="grid">${ORDER.map(id=>card(by[id],s.v,cur===id)).join('')}</div>
+ <div class="nav"><button class="btn ghost" id="back" ${st.step?'':'disabled'}>ย้อนกลับ</button><button class="btn" id="next" ${cur?'':'disabled'}>${st.step===S.length-1?'ดูผลลัพธ์':'เปิดข้อมูลชั้นต่อไป'}</button></div>`;
+}
+
+function result(){
+ const pk=st.picks,first=pk[0];
+ let ch=0;for(let i=1;i<pk.length;i++)if(pk[i]!==pk[i-1])ch++;
+ const kept=pk.every(x=>x===first);
+ const msg=kept
+  ?`คุณเลือก${esc(by[first].name)}ตั้งแต่เห็นแค่ใบหน้า และไม่เปลี่ยนใจเลย ลองถามตัวเองว่าคุณเลือกเพราะข้อมูลใหม่ยืนยัน หรือเพราะตัดสินใจไปแล้วตั้งแต่ขั้นแรก`
+  :`คุณเปลี่ยนใจ ${ch} ครั้ง ทุกครั้งที่ได้ข้อมูลเพิ่ม ภาพในหัวของคุณก็เปลี่ยน แปลว่าการเลือกในขั้นแรกตั้งอยู่บนข้อมูลแค่ส่วนเดียว`;
+ app.innerHTML=`<div class="res"><small style="color:var(--acc);font-weight:700">ผลของคุณ</small>
+ <h2>${kept?'คุณยึดตามภาพแรกที่เห็น':'คุณเปลี่ยนใจเมื่อเห็นมากขึ้น'}</h2>
+ <div class="big">${ch} <span style="font-size:18px;color:var(--mute)">ครั้งที่เปลี่ยนใจ</span></div>
+ <p>${msg}</p>
+ <div class="trail">${S.map((s,i)=>`<div class="row${i&&pk[i]!==pk[i-1]?' ch':''}"><small>${s.h}</small><img src="${face(pk[i])}" alt=""><span><b>${esc(by[pk[i]].name)}</b> · ${esc(by[pk[i]].edu)}</span></div>`).join('')}</div>
+ <div class="lesson"><h2 style="font-size:24px">โซเชียลให้เราเห็นแค่ขั้นที่ 1</h2>
+ <p>บนฟีด เราเห็นใบหน้าที่ผ่านฟิลเตอร์ ยอดไลก์ และแคปชันที่ถูกเขียนมาเพื่อขาย แค่นั้นเราก็เชื่อไปแล้วว่าเขาสวย เขารู้จริง เขาชีวิตดี</p>
+ <p>คนที่หน้าตาสวยที่สุดไม่จำเป็นต้องมีรูปร่างแบบที่เราคิด ไม่จำเป็นต้องจบปริญญา และคนที่น่าเคารพที่สุดอาจไม่มีตัวตนในโซเชียลเลย ก่อนเชื่อ ก่อนซื้อ ก่อนแชร์ ให้ถามว่า เรากำลังเห็นแค่ชั้นไหน</p></div>
+ <h2 style="font-size:22px;margin-bottom:12px">ตัวจริงของทั้ง 4 คน</h2>
+ <div class="who">${ORDER.map(id=>{const p=by[id];return `<div><img src="${full(id)}" alt=""><p><b>${esc(p.name)}</b> · ${esc(p.edu)}<br>${esc(p.real)}</p></div>`}).join('')}</div>
+ <div class="nav"><button class="btn" id="again">ทำแบบทดสอบอีกครั้ง</button></div>
+ <p class="note">ตัวละครทั้ง 4 คนเป็นบุคคลสมมติ ภาพวาดสร้างด้วย AI ไม่ใช่ภาพของบุคคลจริง</p></div>`;
+}
+
+app.addEventListener('click',e=>{
+ const c=e.target.closest('.c');
+ if(c){st.picks[st.step]=c.dataset.id;render();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='next'&&st.picks[st.step]){st.step++;render();scrollTo({top:0,behavior:'smooth'})}
+ if(b.id==='back'&&st.step){st.step--;render()}
+ if(b.id==='again'){st={step:0,picks:[]};render();scrollTo({top:0})}
+});
+const start=d=>{if(d&&Array.isArray(d.picks))st={step:d.step|0,picks:d.picks};render()};
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
